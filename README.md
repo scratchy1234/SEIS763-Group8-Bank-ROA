@@ -21,12 +21,12 @@ Persistence achieved the lowest mean annual MAE. Forward selection retained simi
 - `docs/Group8_Working_Draft.docx`: editable report for team review.
 - `main notebook.ipynb`: original experiment notebook with saved outputs.
 - `utils/`: original training, dependency, numerical-test, and verification files.
-- `data/`: 14 original FDIC Q4 CSV files (2011–2024); **upload pending**.
+- `data/`: 14 original FDIC Q4 CSV files (2011–2024).
 
 [Course project requirements](https://drive.google.com/file/d/1BOf3cPQgoJHajYYTNmqSblpjNvaG3pDQ/view) (Drive access may be required).
 
 ## Reproduce the experiment
-Once all 14 data files have been added, run from the repository root:
+Run from the repository root:
 
 ```bash
 python -m pip install -r utils/requirements.txt
