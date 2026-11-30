@@ -1,0 +1,333 @@
+{
+  "status": "compatible",
+  "rows_by_year": [
+    {
+      "year": 2011,
+      "rows": 7443,
+      "columns": 25,
+      "sha256": "7d3a55e36b70783c39b8657d3a45382c7313e6ca8a55ff76d98ceb3cc7935313",
+      "matched_next_year": 7165,
+      "missing_numeric": 102
+    },
+    {
+      "year": 2012,
+      "rows": 7166,
+      "columns": 25,
+      "sha256": "878e6a8add6e8d03ff7cebebca4330be8b75553f5600e3d7e6dec9ecb9b5c2f4",
+      "matched_next_year": 6890,
+      "missing_numeric": 97
+    },
+    {
+      "year": 2013,
+      "rows": 6894,
+      "columns": 25,
+      "sha256": "efe63d4ed7ebdb22b359dcea8144094009033bf58e1c56a62cece25e26710638",
+      "matched_next_year": 6587,
+      "missing_numeric": 103
+    },
+    {
+      "year": 2014,
+      "rows": 6587,
+      "columns": 25,
+      "sha256": "cee3deb7fcfd9ba260e4bea11b4fc3a1e98f1e7ab82c2f7b4a892b0111961374",
+      "matched_next_year": 6254,
+      "missing_numeric": 102
+    },
+    {
+      "year": 2015,
+      "rows": 6255,
+      "columns": 25,
+      "sha256": "e4e334138ad28307af646a2f4cc5537b1a07ac094965df374fa8cf5463ee678c",
+      "matched_next_year": 5983,
+      "missing_numeric": 102
+    },
+    {
+      "year": 2016,
+      "rows": 5983,
+      "columns": 25,
+      "sha256": "6b0396cf040af957236a1a222314ae82b905ed2b1d8a8c4422392054eb5e2c2e",
+      "matched_next_year": 5733,
+      "missing_numeric": 102
+    },
+    {
+      "year": 2017,
+      "rows": 5738,
+      "columns": 25,
+      "sha256": "3a44e8ac9f0e91eaec4a51ea51e05a7fcca169e042c8f6f6a4244a0488157533",
+      "matched_next_year": 5465,
+      "missing_numeric": 102
+    },
+    {
+      "year": 2018,
+      "rows": 5473,
+      "columns": 25,
+      "sha256": "8874e89ba233f7aa5606b411d357d3e3fa87f3893cb1f2af22f1d68bd670e8cf",
+      "matched_next_year": 5230,
+      "missing_numeric": 102
+    },
+    {
+      "year": 2019,
+      "rows": 5244,
+      "columns": 25,
+      "sha256": "0a21f995a8b67121c9cc1b20a9720f1138f37f6d9b7633fa2170ef4678116a81",
+      "matched_next_year": 5059,
+      "missing_numeric": 102
+    },
+    {
+      "year": 2020,
+      "rows": 5067,
+      "columns": 25,
+      "sha256": "2eaf1176a7335bcdc37787d8b1011ce49a84936f0270db9a60bde4a9b4c33805",
+      "matched_next_year": 4892,
+      "missing_numeric": 102
+    },
+    {
+      "year": 2021,
+      "rows": 4904,
+      "columns": 25,
+      "sha256": "530a002d00dd16485eea18965c129003056a614316944c859dcc2713cb754e9d",
+      "matched_next_year": 4756,
+      "missing_numeric": 102
+    },
+    {
+      "year": 2022,
+      "rows": 4773,
+      "columns": 25,
+      "sha256": "7a3b3805cbd630947e6f02d2e65b6db4d330adb49dc34f20c43f2322868f2357",
+      "matched_next_year": 4647,
+      "missing_numeric": 102
+    },
+    {
+      "year": 2023,
+      "rows": 4658,
+      "columns": 25,
+      "sha256": "572d452b8394b43a787884f4b3e6b4ad0a478d9a58cc3a0d7014a13b49117215",
+      "matched_next_year": 4551,
+      "missing_numeric": 119
+    },
+    {
+      "year": 2024,
+      "rows": 4560,
+      "columns": 25,
+      "sha256": "cca6186bfcf058718f8ae33c6045d469f6750c514f5f58e991694a87e517ca64",
+      "matched_next_year": null,
+      "missing_numeric": 113
+    }
+  ],
+  "num_development_pairs_2011_to_2023": 73212,
+  "num_outer_validation_pairs": 23905,
+  "outer_folds": [
+    {
+      "outer_year": 2019,
+      "train_end_predictor_year": 2017,
+      "outer_train_pairs": 44077,
+      "outer_valid_pairs": 5059
+    },
+    {
+      "outer_year": 2020,
+      "train_end_predictor_year": 2018,
+      "outer_train_pairs": 49307,
+      "outer_valid_pairs": 4892
+    },
+    {
+      "outer_year": 2021,
+      "train_end_predictor_year": 2019,
+      "outer_train_pairs": 54366,
+      "outer_valid_pairs": 4756
+    },
+    {
+      "outer_year": 2022,
+      "train_end_predictor_year": 2020,
+      "outer_train_pairs": 59258,
+      "outer_valid_pairs": 4647
+    },
+    {
+      "outer_year": 2023,
+      "train_end_predictor_year": 2021,
+      "outer_train_pairs": 64014,
+      "outer_valid_pairs": 4551
+    }
+  ],
+  "inner_folds": [
+    {
+      "outer_year": 2019,
+      "inner_valid_year": 2013,
+      "inner_train_end_year": 2011,
+      "inner_train_pairs": 7165,
+      "inner_valid_pairs": 6587
+    },
+    {
+      "outer_year": 2019,
+      "inner_valid_year": 2014,
+      "inner_train_end_year": 2012,
+      "inner_train_pairs": 14055,
+      "inner_valid_pairs": 6254
+    },
+    {
+      "outer_year": 2019,
+      "inner_valid_year": 2015,
+      "inner_train_end_year": 2013,
+      "inner_train_pairs": 20642,
+      "inner_valid_pairs": 5983
+    },
+    {
+      "outer_year": 2019,
+      "inner_valid_year": 2016,
+      "inner_train_end_year": 2014,
+      "inner_train_pairs": 26896,
+      "inner_valid_pairs": 5733
+    },
+    {
+      "outer_year": 2019,
+      "inner_valid_year": 2017,
+      "inner_train_end_year": 2015,
+      "inner_train_pairs": 32879,
+      "inner_valid_pairs": 5465
+    },
+    {
+      "outer_year": 2020,
+      "inner_valid_year": 2014,
+      "inner_train_end_year": 2012,
+      "inner_train_pairs": 14055,
+      "inner_valid_pairs": 6254
+    },
+    {
+      "outer_year": 2020,
+      "inner_valid_year": 2015,
+      "inner_train_end_year": 2013,
+      "inner_train_pairs": 20642,
+      "inner_valid_pairs": 5983
+    },
+    {
+      "outer_year": 2020,
+      "inner_valid_year": 2016,
+      "inner_train_end_year": 2014,
+      "inner_train_pairs": 26896,
+      "inner_valid_pairs": 5733
+    },
+    {
+      "outer_year": 2020,
+      "inner_valid_year": 2017,
+      "inner_train_end_year": 2015,
+      "inner_train_pairs": 32879,
+      "inner_valid_pairs": 5465
+    },
+    {
+      "outer_year": 2020,
+      "inner_valid_year": 2018,
+      "inner_train_end_year": 2016,
+      "inner_train_pairs": 38612,
+      "inner_valid_pairs": 5230
+    },
+    {
+      "outer_year": 2021,
+      "inner_valid_year": 2015,
+      "inner_train_end_year": 2013,
+      "inner_train_pairs": 20642,
+      "inner_valid_pairs": 5983
+    },
+    {
+      "outer_year": 2021,
+      "inner_valid_year": 2016,
+      "inner_train_end_year": 2014,
+      "inner_train_pairs": 26896,
+      "inner_valid_pairs": 5733
+    },
+    {
+      "outer_year": 2021,
+      "inner_valid_year": 2017,
+      "inner_train_end_year": 2015,
+      "inner_train_pairs": 32879,
+      "inner_valid_pairs": 5465
+    },
+    {
+      "outer_year": 2021,
+      "inner_valid_year": 2018,
+      "inner_train_end_year": 2016,
+      "inner_train_pairs": 38612,
+      "inner_valid_pairs": 5230
+    },
+    {
+      "outer_year": 2021,
+      "inner_valid_year": 2019,
+      "inner_train_end_year": 2017,
+      "inner_train_pairs": 44077,
+      "inner_valid_pairs": 5059
+    },
+    {
+      "outer_year": 2022,
+      "inner_valid_year": 2016,
+      "inner_train_end_year": 2014,
+      "inner_train_pairs": 26896,
+      "inner_valid_pairs": 5733
+    },
+    {
+      "outer_year": 2022,
+      "inner_valid_year": 2017,
+      "inner_train_end_year": 2015,
+      "inner_train_pairs": 32879,
+      "inner_valid_pairs": 5465
+    },
+    {
+      "outer_year": 2022,
+      "inner_valid_year": 2018,
+      "inner_train_end_year": 2016,
+      "inner_train_pairs": 38612,
+      "inner_valid_pairs": 5230
+    },
+    {
+      "outer_year": 2022,
+      "inner_valid_year": 2019,
+      "inner_train_end_year": 2017,
+      "inner_train_pairs": 44077,
+      "inner_valid_pairs": 5059
+    },
+    {
+      "outer_year": 2022,
+      "inner_valid_year": 2020,
+      "inner_train_end_year": 2018,
+      "inner_train_pairs": 49307,
+      "inner_valid_pairs": 4892
+    },
+    {
+      "outer_year": 2023,
+      "inner_valid_year": 2017,
+      "inner_train_end_year": 2015,
+      "inner_train_pairs": 32879,
+      "inner_valid_pairs": 5465
+    },
+    {
+      "outer_year": 2023,
+      "inner_valid_year": 2018,
+      "inner_train_end_year": 2016,
+      "inner_train_pairs": 38612,
+      "inner_valid_pairs": 5230
+    },
+    {
+      "outer_year": 2023,
+      "inner_valid_year": 2019,
+      "inner_train_end_year": 2017,
+      "inner_train_pairs": 44077,
+      "inner_valid_pairs": 5059
+    },
+    {
+      "outer_year": 2023,
+      "inner_valid_year": 2020,
+      "inner_train_end_year": 2018,
+      "inner_train_pairs": 49307,
+      "inner_valid_pairs": 4892
+    },
+    {
+      "outer_year": 2023,
+      "inner_valid_year": 2021,
+      "inner_train_end_year": 2019,
+      "inner_train_pairs": 54366,
+      "inner_valid_pairs": 4756
+    }
+  ],
+  "one_predictor_year_gap": true,
+  "feature_count": 22,
+  "source": "User FDIC official API export 2011-2013 plus original 2014-2024",
+  "new_zip_sha256": "f4a5be17ad0aeb4c4f68c69dce5fa0abcf46f25f27c5fa23043b6eea6d406fac",
+  "2025_labels_used": false
+}
