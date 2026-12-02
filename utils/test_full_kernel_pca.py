@@ -9,8 +9,8 @@ import numpy as np
 from scipy.spatial.distance import cdist
 from sklearn.decomposition import KernelPCA
 from sklearn.preprocessing import StandardScaler
-from utils.full_kernel_pca_v13 import FullRBF, kpca_scores, ridge_prediction, ROOT
-from utils.strict5_non_kernel_v10 import load_development, five_inner
+from utils.full_kernel_pca import FullRBF, kpca_scores, ridge_prediction, ROOT
+from utils.run_standard_experiments import load_development, five_inner
 
 rng=np.random.default_rng(763)
 X=rng.normal(size=(85,7))

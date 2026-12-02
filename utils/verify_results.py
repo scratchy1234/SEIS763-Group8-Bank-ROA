@@ -8,13 +8,13 @@ from pathlib import Path
 import hashlib, json
 import numpy as np
 import pandas as pd
-from utils.full_kernel_pca_v13 import ROOT, OUT, YEARS, LABEL, GAMMAS, COMPONENTS, ALPHAS, hash_rows, source_hashes
-from utils.strict5_non_kernel_v10 import load_development,MODELS
-from utils import clean_methods as cm
-from utils.continue_full_kernel_v16 import SOLVER,PREV_SOLVER,verify_sources
+from utils.full_kernel_pca import ROOT, OUT, YEARS, LABEL, GAMMAS, COMPONENTS, ALPHAS, hash_rows, source_hashes
+from utils.run_standard_experiments import load_development,MODELS
+from utils import regression_methods as cm
+from utils.run_kernel_pca_experiments import SOLVER,PREV_SOLVER,verify_sources
 
-OTHER=ROOT/'results_non_kernel_verified'
-AUDIT=ROOT/'audit_v16'
+OTHER=ROOT/'verified_standard_results'
+AUDIT=ROOT/'verification'
 
 def check_full_kernel_diagnostics(metadata,ntrain,nvalid):
     diag=metadata['diagnostics']
@@ -116,7 +116,7 @@ def verify():
     evidence={'completed':True,'source_data_years':'2011-2024','outer_years':list(YEARS),'validated_model_year_scores':55,
               'kernel_pca':'full RBF kernel, ARPACK or certified nine-part LOBPCG, no landmarks','inner_grid_entries':162,
               'source_sha256':source_hashes(),'2025_labels_used':False}
-    (AUDIT/'FINAL_11_MODEL_VERIFICATION.json').write_text(json.dumps(evidence,indent=2)+'\n')
+    (AUDIT/'final_model_verification.json').write_text(json.dumps(evidence,indent=2)+'\n')
     return evidence
 
 if __name__=='__main__':

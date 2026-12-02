@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from scipy.linalg import eigh
 from scipy.spatial.distance import cdist
-from utils.full_kernel_9parts_v16 import NinePartExactRBF,run_lobpcg_step
+from utils.blockwise_rbf_kernel import NinePartExactRBF,run_lobpcg_step
 
 def run():
     rng=np.random.default_rng(763)

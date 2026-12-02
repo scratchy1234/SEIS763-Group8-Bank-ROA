@@ -2,9 +2,9 @@
 import json
 from pathlib import Path
 import numpy as np
-from utils.full_kernel_pca_v13 import ROOT,OUT,GAMMAS,hash_rows
-from utils.continue_full_kernel_v16 import verify_sources,verify_table,CHECKPOINT_DIR
-from utils.strict5_non_kernel_v10 import load_development
+from utils.full_kernel_pca import ROOT,OUT,GAMMAS,hash_rows
+from utils.run_kernel_pca_experiments import verify_sources,verify_table,CHECKPOINT_DIR
+from utils.run_standard_experiments import load_development
 
 def status():
     raw=verify_sources();dev=load_development();assert len(dev)==73212
@@ -32,7 +32,7 @@ def status():
     for yr in range(2019,2024):
         f=OUT/f'fold_{yr}_full_kernel_predictions.csv';m=OUT/f'fold_{yr}_full_kernel_meta.json'
         if f.is_file() and m.is_file():outer.append(yr)
-    final_path=ROOT/'audit_v16'/'FINAL_11_MODEL_VERIFICATION.json'
+    final_path=ROOT/'verification'/'final_model_verification.json'
     final_pass=bool(final_path.exists() and json.loads(final_path.read_text()).get('completed') is True and json.loads(final_path.read_text()).get('validated_model_year_scores')==55)
     return {'status':'VERIFIED_COMPLETE' if final_pass else ('INCOMPLETE' if len(completed)<18 or len(outer)<5 else 'READY_FOR_FINAL_AUDIT'),
        'historical_data_sources_validated':len(raw),
@@ -44,6 +44,6 @@ def status():
        'full_11_model_final_verified':final_pass}
 
 if __name__=='__main__':
-  out=status();audit=ROOT/'audit_v16';audit.mkdir(exist_ok=True)
-  p=audit/'V16_PROGRESS.json';p.write_text(json.dumps(out,indent=2)+'\n')
+  out=status();audit=ROOT/'verification';audit.mkdir(exist_ok=True)
+  p=audit/'kernel_pca_progress.json';p.write_text(json.dumps(out,indent=2)+'\n')
   print(json.dumps({k:v for k,v in out.items() if k not in ('certified_inner_results','unfinished_pairs')},indent=2))

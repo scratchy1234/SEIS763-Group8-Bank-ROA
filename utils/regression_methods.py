@@ -1,4 +1,4 @@
-"""Group 8 V10 FDIC model development (2011--2024 sources only)."""
+"""Group 8 FDIC regression methods (2011--2024 sources only)."""
 from pathlib import Path
 import json
 import numpy as np
@@ -52,10 +52,10 @@ def outer_splits(dev):
 
 
 def inner_splits(train_dev):
-    """V10 strict chronology: five most-recent eligible years with a one-year predictor gap.
+    """Strict chronology: five most-recent eligible years with a one-year predictor gap.
 
     Requires development predictor years from 2011 onward. This rule replaces
-    the original mixed GroupKFold warm-start of V3--V8; no future rows in
+    random or grouped folds; no future rows in
     training or tuning, and no cross-bank grouped folds masquerade as time CV.
     """
     max_year=int(train_dev.YEAR.max())
@@ -231,7 +231,7 @@ def kernel_pca_transform(xtrain,xvalid,k=8,gamma=None,block=256):
 
 
 def fit_predict_full_kernel(train,valid):
-    """Legacy matrix-free full-kernel implementation; not used in V10 benchmark."""
+    """Legacy matrix-free full-kernel implementation; not used in the reported benchmark."""
     xtr,xva=scale_data(train,valid)
     tr,va,resid,vals=kernel_pca_transform(xtr,xva,k=8)
     # Training-only scaling avoids arbitrarily different regularization across components.
