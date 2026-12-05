@@ -1,10 +1,4 @@
-"""Rebuild the standard and full-kernel experiments from raw FDIC data.
-
-FULL rebuild creates a *separate raw-data-only workspace*, so no saved
-predictions, tuned hyperparameters, or previous Kernel PCA scores enter model fitting.
-No change to the underlying models, CV years, 22 variables, or full kernel.
-Review the course requirements, including AI-use rules, before submission.
-"""
+"""Run the standard and full-kernel experiments in an isolated, resumable workspace."""
 from __future__ import annotations
 
 import argparse

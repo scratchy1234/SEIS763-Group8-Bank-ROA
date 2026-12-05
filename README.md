@@ -12,14 +12,15 @@ We compare next-year bank ROA forecasts using 14 FDIC Q4 files (2011–2024), 22
 | Ridge (22 features) | 0.462920 |
 | Forward selection (6 features) + Ridge | 0.462933 |
 | PCA + Ridge | 0.465116 |
-| Full RBF Kernel PCA + Ridge | 0.647362 |
+| Full RBF Kernel PCA + Ridge | 0.647361 |
 
 Persistence has the lowest mean annual MAE. Forward selection retains similar Ridge accuracy with fewer inputs. Neither dimensionality reduction method improves the tested Ridge baseline. The historical comparison does not establish causality or future performance.
 
 ## Project files
 - `docs/Original_Proposal.pdf` — original research proposal.
 - `docs/Group8_Working_Draft.docx` — editable report for team review.
-- `main notebook.ipynb` — experiment entry point, with saved tables and figures from the previous run.
+- `main notebook.ipynb` — experiment entry point, with saved verified tables and figures.
+- `main notebook.html` — HTML export of the executed notebook.
 - `data/` — 14 original FDIC Q4 CSV files (2011–2024).
 - `utils/` — model implementations, experiment runners, checks and dependencies.
 
@@ -69,7 +70,8 @@ The full run uses a separate workspace outside the source tree. To start a fresh
 
 Outputs in that workspace include `standard_results/`, `kernel_pca_results/`, `kernel_pca_checkpoints/`, and `verification/`. The final tables are `verification/full_11_model_summary.csv` and `verification/full_11_model_fold_metrics.csv`. Full-sample Kernel PCA is computationally intensive; the runtime depends on CPU, memory and software versions.
 
-The previous model-module reproduction is separate from this maintenance pass. The renamed code passed the smoke check in Python 3.13.5 (NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, scikit-learn 1.8.0). A fresh full Run All after the renaming has not been completed. The notebook retains the prior numerical tables/figure; machine-specific console logs were omitted. No 2025 target data are used.
+## Verification status
+The maintained source was tested using Python 3.13.5 (NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, scikit-learn 1.8.0). A staged reproduction from raw data completed all 50 standard model-year fits, 162 Kernel PCA tuning scores, and five Kernel PCA outer fits. External recovery scripts supported the resumable exact-kernel computation. The formal verifier passed all 55 model-year scores. All five notebook code cells subsequently executed successfully against the completed signed workspace. An uninterrupted Run All starting in an empty workspace has not been verified. Saved notebook output retains the verified tables and figures; machine-specific absolute paths in console output are shown as portable labels. The original execution evidence is retained separately. No 2025 target data are used.
 
 ## Team review and submission
 The working draft remains open for team contributions. Add the agreed final report and presentation after team review. The course submission is a separate ZIP containing `project report.pdf`, `main notebook.ipynb`, `main notebook.html`, `data/`, `utils/`, and `README.txt`.
