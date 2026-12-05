@@ -1,7 +1,7 @@
 """Standard experiments: five chronological inner folds for every 2019--2023 outer year.
 
 Historical predictor years 2011--2023; next-year ROA targets through 2024.
-Never reads a 2025 outcome, legacy prediction freeze, or report/presentation.
+Only the included 2011–2024 FDIC files are used.
 Train predictor year <= validation predictor year-2 in every split.
 """
 from __future__ import annotations
