@@ -7802,9 +7802,10 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="SEIS-763-Group-8-%E2%80%94-Predicting-Bank-Return-on-Assets-One-Year-Ahead">SEIS 763 Group 8 — Predicting Bank Return on Assets One Year Ahead<a class="anchor-link" href="#SEIS-763-Group-8-%E2%80%94-Predicting-Bank-Return-on-Assets-One-Year-Ahead">¶</a></h1><p>This notebook runs the end-to-end FDIC bank ROA forecasting experiment from raw fourth-quarter CSV files and trains all 11 benchmark and regression models in an isolated working directory.</p>
-<p><strong>Protocol:</strong> 2011–2024 Q4 FDIC source records; 73,212 matched development pairs (2011–2023 predictors, next-year ROA targets through 2024); five outer validation years (2019–2023), each with five chronological inner folds and a one-predictor-year gap; 22 financial predictors; full-sample RBF Kernel PCA computed in nine row partitions with no landmark or Nyström approximation.</p>
-<p><strong>Saved outputs:</strong> The results below come from a staged reproduction from the included raw CSVs, completed with resumable exact-kernel checkpoints and independently checked. All 162 Kernel PCA inner scores and 55 model-year scores passed verification. All five code cells were subsequently executed successfully using the completed signed workspace. This was a resumed Run All, not an uninterrupted run in an empty workspace. External recovery scripts supported the staged computation. Absolute machine-specific paths in the saved console output are shown as portable labels; numerical outputs and executable code are unchanged.</p>
+<h1 id="SEIS-763-Group-8-%E2%80%94-Predicting-Bank-Return-on-Assets-One-Year-Ahead">SEIS 763 Group 8 — Predicting Bank Return on Assets One Year Ahead<a class="anchor-link" href="#SEIS-763-Group-8-%E2%80%94-Predicting-Bank-Return-on-Assets-One-Year-Ahead">¶</a></h1><p>Denny Hoang, Linkai Li, and Uchenna Obidiegwu</p>
+<p>We compare 11 forecasting methods to see whether fitted models beat the baselines, whether fewer original predictors retain Ridge performance, and whether PCA improves Ridge.</p>
+<p><strong>Data and design:</strong> FDIC BankFind Suite Q4 records (2011–2024), 73,212 matched bank-year pairs, 22 financial predictors, and five outer test years (2019–2023 predictors). Each outer training window contains five chronological tuning folds with a one-predictor-year gap. Full RBF Kernel PCA uses all eligible training rows, without landmark or Nyström approximation.</p>
+<p><strong>Saved outputs:</strong> Staged reproduction from raw data verified all 162 distinct Kernel PCA tuning scores and 55 model-year scores. All five code cells subsequently executed using the completed signed workspace. External recovery scripts supported this run; an uninterrupted run from an empty workspace was not tested. Machine-specific paths in saved output are replaced with portable labels; numerical results and executable code are unchanged.</p>
 </div>
 </div>
 </div>
@@ -7815,9 +7816,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-Prerequisites-and-source-integrity">1. Prerequisites and source integrity<a class="anchor-link" href="#1.-Prerequisites-and-source-integrity">¶</a></h2><p>Launch Jupyter from the <strong>root folder</strong> containing this notebook, <code>data/</code>, and <code>utils/</code>. Install dependencies with <code>python -m pip install -r utils/requirements.txt</code>. BLAS thread counts are pinned to <code>1</code> before importing NumPy. The precheck verifies the SHA-256 of all 14 Q4 source files and confirms no 2025 target file is present.</p>
-<p><strong>Code map:</strong> <code>utils/regression_methods.py</code> defines the preprocessing and models; <code>utils/run_standard_experiments.py</code> runs the ten non-kernel methods; <code>utils/run_kernel_pca_experiments.py</code> runs the full Kernel PCA search using <code>utils/blockwise_rbf_kernel.py</code> and <code>utils/full_kernel_pca.py</code>. <code>utils/rebuild_experiments.py</code> coordinates these stages and <code>utils/verify_results.py</code> checks the outputs.</p>
-<p>Optional quick check from the project root: <code>python -m utils.rebuild_experiments --mode smoke</code>. This checks source data, folds and numerical routines without retraining all models.</p>
+<h2 id="1.-Prerequisites-and-source-integrity">1. Prerequisites and source integrity<a class="anchor-link" href="#1.-Prerequisites-and-source-integrity">¶</a></h2><p>Launch Jupyter from the <strong>project root</strong> containing this notebook, <code>data/</code>, and <code>utils/</code>. Install dependencies with <code>python -m pip install -r utils/requirements.txt</code>. Numerical thread counts are set to 1 before importing NumPy. The source check verifies all 14 CSV hashes and excludes 2025 data.</p>
+<p><strong>Code map:</strong> <code>utils/regression_methods.py</code> defines preprocessing and the standard methods. <code>utils/run_standard_experiments.py</code> and <code>utils/run_kernel_pca_experiments.py</code> run the experiments. <code>utils/rebuild_experiments.py</code> coordinates both stages; <code>utils/verify_results.py</code> checks the outputs.</p>
+<p>Optional quick check: <code>python -m utils.rebuild_experiments --mode smoke</code>. It checks the data, folds, and numerical routines without retraining every model.</p>
 </div>
 </div>
 </div>
@@ -7874,7 +7875,7 @@ Python: 3.13.5
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Reconstruct-bank-year-pairs-and-verify-every-time-fold">2. Reconstruct bank-year pairs and verify every time fold<a class="anchor-link" href="#2.-Reconstruct-bank-year-pairs-and-verify-every-time-fold">¶</a></h2><p>The next-year target is matched by FDIC <code>CERT</code>: predictors at year <em>t</em> are matched to ROA at <em>t+1</em>. For each outer predictor year <em>v</em>, the permitted outer-training years are at most <em>v−2</em>. The five inner validation years are <em>v−6</em> through <em>v−2</em>, and each inner fold uses training years at most <em>u−2</em>.</p>
+<h2 id="2.-Reconstruct-bank-year-pairs-and-verify-every-time-fold">2. Reconstruct bank-year pairs and verify every time fold<a class="anchor-link" href="#2.-Reconstruct-bank-year-pairs-and-verify-every-time-fold">¶</a></h2><p>Predictors at year <em>t</em> are matched to ROA at <em>t+1</em> using FDIC <code>CERT</code>. For outer test predictor year <em>v</em>, training inputs end at <em>v−2</em>, so training targets precede test inputs. Inner validation uses years <em>v−6</em> through <em>v−2</em>; for each inner year <em>u</em>, training inputs end at <em>u−2</em>. Median imputation and standardization are fitted on each training fold only.</p>
 </div>
 </div>
 </div>
@@ -7979,7 +7980,8 @@ Python: 3.13.5
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-Full-training-and-nested-model-selection-from-original-CSVs">3. Full training and nested model selection from original CSVs<a class="anchor-link" href="#3.-Full-training-and-nested-model-selection-from-original-CSVs">¶</a></h2><p>The entry point creates or resumes a separate sibling workspace containing copies of the original source files and a signature for the exact code and numerical package versions. Choose a new empty directory for a fresh run. Existing incompatible workspaces are rejected. It fits all ten non-Kernel methods on the permitted chronological splits, then computes all 162 full-kernel inner grid scores and five outer fits with resumable checkpoints.</p>
+<h2 id="3.-Full-training-and-nested-model-selection-from-original-CSVs">3. Full training and nested model selection from original CSVs<a class="anchor-link" href="#3.-Full-training-and-nested-model-selection-from-original-CSVs">¶</a></h2><p>Inner validation MAE selects hyperparameters and feature subsets; the outer test is reserved for evaluation. Forward selection keeps six original variables and backward selection keeps twelve. Linear PCA and full RBF Kernel PCA create components for Ridge instead.</p>
+<p>The full run uses a separate, resumable workspace with a code and package signature. Choose a new empty directory for a fresh run. Incompatible workspaces are rejected.</p>
 </div>
 </div>
 </div>
@@ -8233,7 +8235,7 @@ VERIFIED inner_2021_gamma_low
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-Independent-result-verification-and-model-comparison">4. Independent result verification and model comparison<a class="anchor-link" href="#4.-Independent-result-verification-and-model-comparison">¶</a></h2><p>Verifies the 162 Kernel PCA inner tuning scores, five outer Kernel PCA predictions, 50 non-Kernel model-year predictions, and certificate-aligned next-year ROA targets in the isolated workspace.</p>
+<h2 id="4.-Independent-result-verification-and-model-comparison">4. Independent result verification and model comparison<a class="anchor-link" href="#4.-Independent-result-verification-and-model-comparison">¶</a></h2><p>The verifier checks 162 distinct Kernel PCA tuning scores, five full-kernel outer prediction sets, 50 other model-year prediction sets, and aligned ROA targets. MAE is the primary metric in ROA percentage points. RMSE gives more weight to large errors, and R² compares squared error with the held-out mean reference.</p>
 </div>
 </div>
 </div>
@@ -8428,7 +8430,7 @@ VERIFIED inner_2021_gamma_low
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Annual-performance-and-interpretation">5. Annual performance and interpretation<a class="anchor-link" href="#5.-Annual-performance-and-interpretation">¶</a></h2><p>The primary reported MAE is the <strong>unweighted mean of five annual validation MAEs</strong>, not a pooled per-bank metric. The persistence baseline can lead on average without winning every year. Analyze sensitivity to exceptional ROA values separately; the target cannot be screened using future-year information in a deployment setting.</p>
+<h2 id="5.-Annual-performance-and-interpretation">5. Annual performance and interpretation<a class="anchor-link" href="#5.-Annual-performance-and-interpretation">¶</a></h2><p>The primary result is the <strong>unweighted mean of five annual test MAEs</strong>, not a pooled bank-year MAE. Persistence has the lowest mean MAE (0.4520 pp); Ridge is the best fitted model (0.4629 pp). Forward-six Ridge retains similar MAE with 72.7% fewer inputs. Neither PCA variant improves Ridge under the tested settings. Persistence leads in four of the five test years.</p>
 </div>
 </div>
 </div>
@@ -8555,7 +8557,7 @@ VERIFIED inner_2021_gamma_low
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6.-Reproducibility-boundary-and-limitations">6. Reproducibility boundary and limitations<a class="anchor-link" href="#6.-Reproducibility-boundary-and-limitations">¶</a></h2><p>All trained models use institution-level FDIC Q4 observations from the included CSVs; evaluations apply to banks with consecutive-year ROA matches (3.90% of 2011–2023 predictor rows are unmatched). All hyperparameter grids are finite, and historical validation results describe the five observed years rather than guaranteed performance in future economic regimes.</p>
+<h2 id="6.-Reproducibility-boundary-and-limitations">6. Reproducibility boundary and limitations<a class="anchor-link" href="#6.-Reproducibility-boundary-and-limitations">¶</a></h2><p>Evaluation covers banks with consecutive reports (3.90% of eligible 2011–2023 input rows are unmatched). Extreme target values are retained; filtering on future ROA would not be valid at prediction time. The five historical test years and finite parameter grids limit generalization. Validate on later years before deployment.</p>
 </div>
 </div>
 </div>
